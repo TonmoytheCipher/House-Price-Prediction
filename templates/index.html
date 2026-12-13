@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>House Price Predictor</title>
+</head>
+<body>
+  <h1>House Price Predictor</h1>
+
+  <label>Size (sqft): <input type="number" id="size_sqft"></label><br>
+  <label>Bedrooms: <input type="number" id="bedrooms"></label><br>
+  <label>Floors: <input type="number" id="floors"></label><br>
+  <label>Age (years): <input type="number" id="age"></label><br>
+  <button onclick="getPrediction()">Predict</button>
+
+  <p id="result"></p>
+
+
+  <script src="{{ url_for('static', filename='index.js') }}"></script>
+</body>
+</html>

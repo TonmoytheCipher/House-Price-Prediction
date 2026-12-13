@@ -7,3 +7,5 @@ def predict(size_sqft, bedrooms, floors, age):
     x = np.array([size_sqft, bedrooms, floors, age])
     x_norm = (x - mu) / st
     return float(np.dot(x_norm, w) + b)
+
+

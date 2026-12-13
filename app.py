@@ -1,9 +1,10 @@
 from flask import Flask,request,jsonify
+from flask import render_template
 from predictor import predict
 app = Flask(__name__)
 @app.route('/')
 def home():
-    return "House price predictor is running"
+    return render_template('index.html')
 
 @app.route('/predict' , methods=['POST'])
 def predict_route():
