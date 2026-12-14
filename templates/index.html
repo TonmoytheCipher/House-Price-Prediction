@@ -2,8 +2,10 @@
 <html>
 <head>
   <title>House Price Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  <div class="card">
   <h1>House Price Predictor</h1>
 
   <label>Size (sqft): <input type="number" id="size_sqft"></label><br>
@@ -14,7 +16,7 @@
 
   <p id="result"></p>
 
-
+  </div>
   <script src="{{ url_for('static', filename='index.js') }}"></script>
 </body>
 </html>
