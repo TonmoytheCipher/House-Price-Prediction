@@ -16,6 +16,10 @@ function getPrediction() {
       })
         .then(res => res.json())
         .then(data => {
+            if(data.error) {
+              document.getElementById('result').innerText = data.error;
+              return;
+            }
             document.getElementById('result').innerText = 
                 "Predicted price: " + data.price.toFixed(2) + " thousand";
         })

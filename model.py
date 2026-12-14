@@ -6,6 +6,9 @@ df = pd.read_csv('house_data.csv')
 X = df[['size_sqft', 'bedrooms', 'floors', 'age']].values
 y = df['price_thousands'].values
 
+print(X.min(axis = 0))
+print(X.max(axis = 0))
+
 # print(X.shape)
 # print(Y.shape)
 # #checking
@@ -123,3 +126,4 @@ pred = predict(960,3,1,51,mu,st,w_final,b_final)
 print(f"Predicted house price is {pred[0]:0.3f} thousand")
 
 np.savez('model_params.npz', w=w_final,b=b_final,mu=mu,st=st)
+
