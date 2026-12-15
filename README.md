@@ -2,8 +2,6 @@
 
 A house price prediction web app. The regression model is implemented from scratch with NumPy (no scikit-learn or TensorFlow) and served through a Flask API with a simple browser interface.
 
-![Home page](screenshots/home.png)
-
 ## Features
 
 - Linear regression trained with gradient descent, written from scratch
