@@ -21,7 +21,7 @@ function getPrediction() {
               return;
             }
             document.getElementById('result').innerText = 
-                "Predicted price: " + data.price.toFixed(2) + " thousand";
+                "Predicted price: $" + data.price.toFixed(2) + " thousand ";
         })
 
     }
