@@ -43,3 +43,7 @@ print("test data evaluation = ")
 evaluate(X_test_norm, y_test,w_final,b_final)
 
 
+np.savez('model2_params.npz',
+         w=w_final, b=b_final, mu=mu, st=st,
+         features=np.array(features),
+         lo=X_train.min(axis=0), hi=X_train.max(axis=0))
