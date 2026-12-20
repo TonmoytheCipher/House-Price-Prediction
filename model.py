@@ -3,7 +3,9 @@ import numpy as np
 
 df = pd.read_csv('house_data.csv')
 
-X = df[['size_sqft', 'bedrooms', 'floors', 'age']].values
+features = list(df.drop(columns='price_thousands').columns)
+print(features)
+X = df[features].values
 y = df['price_thousands'].values
 
 print(X.min(axis = 0))
@@ -125,5 +127,7 @@ def predict(size_sqft, bedrooms, floors, age,mu,st,w_final,b_final):
 pred = predict(960,3,1,51,mu,st,w_final,b_final)
 print(f"Predicted house price is {pred[0]:0.3f} thousand")
 
-np.savez('model_params.npz', w=w_final,b=b_final,mu=mu,st=st)
+np.savez('model_params.npz', w=w_final,b=b_final,mu=mu,st=st,
+         features=np.array(features),
+        lo=X.min(axis=0),hi=X.max(axis=0))
 

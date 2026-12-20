@@ -1,6 +1,9 @@
 from flask import Flask,request,jsonify,render_template
 from predictor import predict
-
+import numpy as np
+params = np.load('model_params.npz')
+lo,hi = params['lo'], params['hi']
+print(lo,hi)
 limits = {
         'size_sqft' : (788,3190),
         'bedrooms' : (0,4),
@@ -32,5 +35,4 @@ def predict_route():
 
 if __name__ == '__main__':
     app.run(debug=True, port=5001)
-
 

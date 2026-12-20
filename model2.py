@@ -19,7 +19,7 @@ X = df[features].values
 y = df['price'].values/1000
 
 # print(X.shape,y.shape)
-# print(features)
+print(features)
 np.random.seed(42)
 idx = np.random.permutation(len(X))
 split = int(0.8*len(X))
@@ -46,4 +46,4 @@ evaluate(X_test_norm, y_test,w_final,b_final)
 np.savez('model2_params.npz',
          w=w_final, b=b_final, mu=mu, st=st,
          features=np.array(features),
-         lo=X_train.min(axis=0), hi=X_train.max(axis=0))
+         lo=X.min(axis=0), hi=X.max(axis=0))
