@@ -1,9 +1,10 @@
 from flask import Flask,request,jsonify,render_template
 from predictor import predict
 import numpy as np
-params = np.load('model_params.npz')
-lo,hi = params['lo'], params['hi']
-print(lo,hi)
+
+# params = np.load('model_params.npz')
+# lo,hi = params['lo'], params['hi']
+# print(lo,hi)
 limits = {
         'size_sqft' : (788,3190),
         'bedrooms' : (0,4),
@@ -22,6 +23,7 @@ def predict_route():
     bedrooms =data['bedrooms'] 
     floors= data['floors']
     age=data['age']
+    
     # if(size == None or size < 788 or size > 3190): 
     #     return jsonify({'error' : 'size must be between 788 and 3190'})
     

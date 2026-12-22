@@ -1,7 +1,5 @@
 import numpy as np
 
-
-
 def load_model(path):
     p = np.load(path)
     return {key: p[key] for key in p.files}
@@ -16,7 +14,7 @@ if __name__ == '__main__':
     m1 = load_model('model_params.npz')
     print(predict(m1, {'size_sqft': 960, 'bedrooms': 3, 'floors': 1, 'age': 51}))
     m2 = load_model('model2_params.npz')
-
+    print(m2['lo'], m2['hi'])
     house = {
     'area': 7500,
     'bedrooms': 4,
