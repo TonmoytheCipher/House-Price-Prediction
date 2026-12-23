@@ -33,10 +33,12 @@ def predict_route():
     except (KeyError, ValueError, TypeError):
         return jsonify({'error': 'Missing or Invalid input'}), 400
 
-    
+
+    label = {f['key']: f['label'] for f in MODELS[model_id]['fields']}
     for name,low,high in zip(model['features'],model['lo'],model['hi']):
-        if(values[name] < low or values[name] > high):
-            return jsonify({'error':f'{name} must be between {low} and {high}'}),400
+        value = values[name]
+        if(value < low or value > high):
+            return jsonify({'error':f'{label} must be between {low:g} and {high:g}'}),400
     price=predict(model,values)
     return jsonify({'price':round(price,2)})
 
