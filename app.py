@@ -15,6 +15,7 @@ def home():
 # def models():
 #     public = {mid: {'name': cfg['name'],'fields'= cfg['fields']}
 #               for mid,cfg in MODELS.iteam()}
+
 def models():
     public = {mid: {'name': cfg['name'], 'fields': cfg['fields']}
               for mid, cfg in MODELS.items()}
@@ -34,11 +35,11 @@ def predict_route():
         return jsonify({'error': 'Missing or Invalid input'}), 400
 
 
-    label = {f['key']: f['label'] for f in MODELS[model_id]['fields']}
+    labels = {f['key']: f['label'] for f in MODELS[model_id]['fields']}
     for name,low,high in zip(model['features'],model['lo'],model['hi']):
         value = values[name]
         if(value < low or value > high):
-            return jsonify({'error':f'{label} must be between {low:g} and {high:g}'}),400
+            return jsonify({'error':f'{labels.get(name,name)} must be between {low:g} and {high:g}'}),400
     price=predict(model,values)
     return jsonify({'price':round(price,2)})
 
