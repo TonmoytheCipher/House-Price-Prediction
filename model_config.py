@@ -49,7 +49,6 @@ def to_features(fields,form):
 
 if __name__ == '__main__':
     from predictor import load_model, predict
-
     form = {
         'area': 7500, 'bedrooms': 4, 'bathrooms': 2, 'stories': 2, 'parking': 3,
         'mainroad': True, 'guestroom': False, 'basement': True,
