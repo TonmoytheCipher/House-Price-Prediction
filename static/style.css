@@ -62,3 +62,9 @@ input:focus {
   border-color: #2563eb;
   outline: none;
 }
+
+input[type="checkbox"], input[type="radio"] {
+  display: inline;
+  width: auto;
+  margin: 0 8px 0 0;
+}
