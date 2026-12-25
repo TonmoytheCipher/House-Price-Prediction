@@ -10,35 +10,30 @@ fetch('/models')
     buildForm();
   });
 
-function buildForm(){
+function buildForm() {
   const modelId = document.getElementById('model').value;
-  const fields = MODELS[modelId].fields;
-  let html = '';
-  for(const f of fields){
-    if(f.type == 'number'){
-      html += `<label>${f.label}<input type="number" id="${f.key}"></label>`;
-    }
-    else if(f.type == 'select'){
-      let option = '';
-      for(const value of f.options){
-        option += `<option value="${value}">${value}</option>`
-      }
-      html += `<label>${f.label}<select id="${f.key}">${option}</select></label>`;
-    }
-    else if(f.type == 'checkbox'){
-      html += `<label>${f.label}<input type="checkbox" id="${f.key}"></label>`;
-    }
-    else if(f.type == 'radio'){
-      html += `<p>${f.label}</p>`;
-      Object.keys(f.maps).forEach((option, index) => {
-        const checked = index === 0 ? 'checked' : '';
-        html += `<label><input type="radio" name="${f.key}" value="${option}" ${checked}>${option}</label>`;
-      });
-    }
-    
-  }
-  document.getElementById('fields').innerHTML = html;
+  let inputs = '', checks = '', radios = '';
 
+  for (const f of MODELS[modelId].fields) {
+    if (f.type === 'number') {
+      inputs += `<label>${f.label}<input type="number" id="${f.key}"></label>`;
+    } else if (f.type === 'select') {
+      const options = f.options.map(v => `<option value="${v}">${v}</option>`).join('');
+      inputs += `<label>${f.label}<select id="${f.key}">${options}</select></label>`;
+    } else if (f.type === 'checkbox') {
+      checks += `<label class="choice"><input type="checkbox" id="${f.key}">${f.label}</label>`;
+    } else if (f.type === 'radio') {
+      const buttons = Object.keys(f.maps).map((o, i) =>
+        `<label class="choice"><input type="radio" name="${f.key}" value="${o}" ${i === 0 ? 'checked' : ''}>${o}</label>`
+      ).join('');
+      radios += `<fieldset><legend>${f.label}</legend><div class="radio-row">${buttons}</div></fieldset>`;
+    }
+  }
+
+  let html = `<div class="grid">${inputs}</div>`;
+  if (checks) html += `<fieldset><legend>Features</legend><div class="grid">${checks}</div></fieldset>`;
+  document.getElementById('fields').innerHTML = html + radios;
+  document.getElementById('result').innerText = '';
 }
 
 function getPrediction(){
