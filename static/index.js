@@ -40,3 +40,37 @@ function buildForm(){
   document.getElementById('fields').innerHTML = html;
 
 }
+
+function getPrediction(){
+  const modelId = document.getElementById('model').value;
+  const fields = MODELS[modelId].fields;
+  let values = {};
+  for(const f of fields){
+    if(f.type == 'number' || f.type == 'select'){
+      values[f.key] = Number(document.getElementById(f.key).value);
+    }
+    else if(f.type == 'checkbox'){
+      values[f.key] = document.getElementById(f.key).checked;
+    }
+    else if(f.type == 'radio'){
+      values[f.key] = document.querySelector(`input[name="${f.key}"]:checked`).value;
+    }
+  }
+
+  fetch('/predict',{
+    method:'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({model:modelId,values: values }) 
+  })
+    .then(res => res.json())
+    .then(data => {
+      const result = document.getElementById('result');
+      if(data.error){
+        result.innerText = data.error;
+        return;
+      }
+      result.innerText = `Predicted Price: ${data.price.toFixed(2)} thousand`;
+      
+      
+    });
+}
